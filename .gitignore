@@ -13,6 +13,9 @@ env/
 build/
 dist/
 *.spec.bak
+*.exe
+*.dll
+*.pyd
 
 # Test, type, lint and coverage caches
 .pytest_cache/
