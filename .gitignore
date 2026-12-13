@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build and distribution
+build/
+dist/
+*.spec.bak
+
+# Test, type, lint and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs and benchmark output
+*.log
+benchmark/
+logs/
+
+# Local secrets
+.env
+.env.*
+
+# Local agent context
+AGENTS.md
+MEMORY.md
+
+# IDE and OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Bundled media binaries (keep local copies)
+resources/ffmpeg/ffmpeg.exe
+resources/ffprobe/ffprobe.exe

@@ -1,0 +1,10 @@
+{
+  "silence_preset": "recommended",
+  "performance_mode": "balanced",
+  "silence_threshold_db": -30.0,
+  "minimum_silence_duration": 0.5,
+  "pre_margin": 0.1,
+  "post_margin": 0.1,
+  "output_directory": null,
+  "prevent_sleep": true
+}

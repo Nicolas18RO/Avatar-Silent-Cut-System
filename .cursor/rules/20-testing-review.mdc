@@ -1,0 +1,11 @@
+---
+description: Verification and review rules
+---
+
+Before marking work complete, run the relevant checks in `agent_docs/testing.md`, review the diff against `REVIEW-CHECKLIST.md`, and update `MEMORY.md` for major decisions.
+
+For domain/application changes: run `pytest tests/ -v` and `mypy app`.
+For GUI changes: manual check in the Windows app (drag & drop, process flow, cancel, error states).
+For encoding/preset changes: run `python scripts/benchmark.py` before freezing parameters.
+
+Report changed files, commands run, evidence, risks, and rollback notes.

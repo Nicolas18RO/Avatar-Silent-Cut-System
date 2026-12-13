@@ -1,0 +1,13 @@
+---
+description: Architecture and implementation rules
+globs: app/**/*
+---
+
+Follow the layered architecture in `agent_docs/code_patterns.md` and `agent_docs/tech_stack.md`:
+
+- `presentation/` — PySide6 UI only; signals to application layer
+- `application/` — controllers, use cases, jobs, services
+- `domain/` — dataclasses, SegmentPlanner, rules; NO PySide6/FFmpeg/Windows imports
+- `infrastructure/` — FFmpeg via subprocess list args, filesystem, hardware, Windows APIs
+
+Reuse existing modules before adding abstractions. FFmpeg commands must never use shell concatenation. Original video files must never be overwritten. Do not change PyInstaller spec, installer scripts, or bundled FFmpeg binaries without explicit approval.
