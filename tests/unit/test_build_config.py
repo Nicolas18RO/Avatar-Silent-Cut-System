@@ -1,7 +1,15 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
+
+requires_bundled_media = pytest.mark.skipif(
+    not (ROOT / "resources" / "ffmpeg" / "ffmpeg.exe").is_file()
+    or not (ROOT / "resources" / "ffprobe" / "ffprobe.exe").is_file(),
+    reason="Bundled FFmpeg/FFprobe are intentionally not tracked; build tests need local binaries",
+)
 
 
 def _read(relative: str) -> str:
@@ -36,6 +44,7 @@ def test_build_script_uses_spec_and_fails_on_missing_resources() -> None:
     assert "runtime will fall back to PATH" not in script
 
 
+@requires_bundled_media
 def test_build_validate_resources_passes_in_repository() -> None:
     spec = importlib.util.spec_from_file_location(
         "silentcut_build",
@@ -55,6 +64,7 @@ def test_installer_paths_are_relative_to_script() -> None:
     assert "ArchitecturesInstallIn64BitMode=x64compatible" in installer
 
 
+@requires_bundled_media
 def test_bundled_binaries_exist_in_resources() -> None:
     assert (ROOT / "resources" / "ffmpeg" / "ffmpeg.exe").is_file()
     assert (ROOT / "resources" / "ffprobe" / "ffprobe.exe").is_file()

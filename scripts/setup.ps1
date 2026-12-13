@@ -87,8 +87,11 @@ print(resolve_ffprobe_path())
 "@
 Push-Location $RepoRoot
 try {
+    $previousPreference = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     $paths = & $VenvPython -c $probeScript 2>&1
     $resolved = $LASTEXITCODE -eq 0
+    $ErrorActionPreference = $previousPreference
 }
 finally {
     Pop-Location
