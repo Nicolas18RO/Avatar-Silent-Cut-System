@@ -223,6 +223,8 @@ Alternative: run the setup script. It creates `.venv` if needed, installs `requi
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
+The script exits with code `1` if FFmpeg/FFprobe cannot be resolved, after installing the Python environment and printing the expected locations.
+
 ### Step 4. Configure FFmpeg and FFprobe
 
 FFmpeg is not bundled in the Git repository. Choose one of these options.
